@@ -1,7 +1,14 @@
 import random
 
-def hangman():
-    word = random.choice(["tiger", "superman", "thor", "doraemon", "avenger", "water", "stream"])
+
+def hangman(file_path):
+    word_list = []
+
+    with open(file_path) as file:
+        for word in file:
+            word_list.append(word.strip())
+
+    word = random.choice(word_list)
     validletter = 'abcdefghijklmnopqrstuvwxyz'
     turns = 10
     guessmade = ''
@@ -75,9 +82,9 @@ def hangman():
             print("  ---------  ")
             print(r"    \ O_|/   ")
             print("       |      ")
-            print(r"     / \     ")    
-        
-        if turns == 0:    
+            print(r"     / \     ")
+
+        if turns == 0:
             print("You lose")
             print("You let a kind man die")
             print("  ---------  ")
@@ -86,9 +93,12 @@ def hangman():
             print(r"     / \     ")
             break
 
+
 name = input("Enter your name: ")
 print(f"Welcome {name}")
 print("=====================")
 print("Try to guess it less than 10 attempts")
-hangman()
+file_path = 'words.txt'
+hangman(file_path)
 print()
+
